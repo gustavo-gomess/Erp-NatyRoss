@@ -1,0 +1,47 @@
+// Prisma schema — ERP Joias
+// Documentação: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // directUrl é necessário no Neon (connection pooler vs. direct connection)
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Produto ─────────────────────────────────────────────────────────────────
+
+model Produto {
+  id                Int      @id @default(autoincrement())
+  nome              String
+  categoria         String
+  material          String
+  precoCustoBase    Float
+  custoFreteRateado Float    @default(0)
+  custoEmbalagem    Float    @default(0)
+  custoTotal        Float
+  precoVenda        Float
+  status            String   @default("disponivel")
+  createdAt         DateTime @default(now())
+
+  venda Venda?
+}
+
+// ─── Venda ───────────────────────────────────────────────────────────────────
+
+model Venda {
+  id             Int      @id @default(autoincrement())
+  produtoId      Int      @unique
+  precoVenda     Float
+  custoTotal     Float
+  taxaPagamento  Float
+  lucro          Float
+  formaPagamento String
+  dataVenda      DateTime @default(now())
+
+  produto Produto @relation(fields: [produtoId], references: [id])
+}

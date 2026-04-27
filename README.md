@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ERP Joias
 
-## Getting Started
+Sistema web de gestão para revenda de joias, com:
+- cadastro de produtos
+- controle de estoque
+- registro de vendas
+- dashboard financeiro
 
-First, run the development server:
+## Rodar 100% local (Windows)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Pré-requisitos
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [Node.js](https://nodejs.org/) 20+
+
+### Subir tudo com 1 clique
+Na raiz do projeto, execute:
+
+```bat
+iniciar-local.bat
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Esse script:
+1. sobe um PostgreSQL local via Docker (`localhost:5433`)
+2. espera o banco ficar pronto
+3. aplica as migrations do Prisma
+4. inicia o Next.js em `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Parar o ambiente local
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bat
+parar-local.bat
+```
 
-## Learn More
+Isso para os containers, mas mantém os dados no volume Docker.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Observações importantes
+- O `.bat` usa banco local com estas credenciais:
+  - usuário: `erp`
+  - senha: `erp123`
+  - banco: `erp_joias`
+  - porta: `5433`
+- Os dados ficam persistidos no volume Docker `erp_joias_pgdata`.
+- Para resetar totalmente o banco, remova o volume no Docker Desktop.
